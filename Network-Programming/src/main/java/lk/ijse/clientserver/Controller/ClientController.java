@@ -3,6 +3,7 @@ package lk.ijse.clientserver.Controller;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 
@@ -22,6 +23,9 @@ public class ClientController {
     @FXML
     private Button sendButton;
 
+    @FXML
+    private Button emoji;
+
     private Socket remoteSocket;
     private DataOutputStream dataOutputStream;
     private DataInputStream dataInputStream;
@@ -37,8 +41,9 @@ public class ClientController {
                 try {
                     while (!remoteSocket.isClosed()) {
                         String message = dataInputStream.readUTF();
-                         // severta mg eka yanwa
+
                         Platform.runLater(() -> {
+                            // Server  message  directly send
 
                             chatArea.appendText(message + "\n");
                         });
@@ -58,6 +63,12 @@ public class ClientController {
             receiverThread.start();
 
             sendButton.setOnAction(event -> sendMessage());
+            emoji.setOnAction(event -> {
+            String emoji = "\uD83E\uDD8A";
+            
+            messageField.setText(emoji);
+            sendMessage();
+        });
             messageField.setOnAction(event -> sendMessage());
 
         } catch (IOException e) {
@@ -73,7 +84,6 @@ public class ClientController {
             dataOutputStream.writeUTF(message);
             dataOutputStream.flush();
 
-
             chatArea.appendText("Me : " + message + "\n");
             messageField.clear();
 
@@ -85,4 +95,5 @@ public class ClientController {
             chatArea.appendText("Failed to send message.\n");
         }
     }
+
 }

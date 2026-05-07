@@ -38,7 +38,7 @@ public class ServerController {
                 Platform.runLater(() ->
                         chatArea.appendText("Server started on port 4000\n"));
 
-                // Loop  clients accept
+                //  Loop  clients accept
                 while (!serverSocket.isClosed()) {
                     Socket clientSocket = serverSocket.accept();
                     clientCount++;
@@ -54,7 +54,7 @@ public class ServerController {
                     Platform.runLater(() ->
                             chatArea.appendText("Client " + thisClientNumber + " connected! Total: " + clientOutputStreams.size() + "\n"));
 
-                    //  client  thread
+                    // client  thread
                     new Thread(() ->
                             handleClient(clientSocket, dis, dos, thisClientNumber)).start();
                 }
@@ -87,7 +87,7 @@ public class ServerController {
                 Platform.runLater(() ->
                         chatArea.appendText(formatted + "\n"));
 
-                // clients  broadcast
+                //  clients broadcast
                 broadcast(formatted, dos);
             }
         } catch (IOException e) {
@@ -97,7 +97,7 @@ public class ServerController {
         }
     }
 
-    // ✅ Sender හැර සියල්ලන්ටම යවනවා
+
     private void broadcast(String message, DataOutputStream sender) {
         synchronized (clientOutputStreams) {
             for (DataOutputStream dos : clientOutputStreams) {
@@ -113,7 +113,7 @@ public class ServerController {
         }
     }
 
-    // ✅ Server එකෙන් සියලුම clients වලට message යවනවා
+    //  Server  all clients  send message
     private void sendMessage() {
         String message = messageField.getText().trim();
         if (message.isEmpty()) return;
